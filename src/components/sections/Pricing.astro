@@ -1,0 +1,167 @@
+---
+import { Icon } from 'astro-icon/components';
+import { brand } from '../../data/brand';
+---
+<section class="py-24 md:py-32 bg-[var(--color-bg)]">
+  <div class="max-w-7xl mx-auto px-8 md:px-16">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-4">Transparent Pricing</p>
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-dark)] mb-4">
+        Invest in your AI search future.
+      </h2>
+      <p class="text-[var(--color-dark)]/60 max-w-xl mx-auto">
+        Every engagement starts with a free strategy call. No lock-in contracts. Cancel anytime.
+      </p>
+    </div>
+
+    <!-- Pricing grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+      <!-- Essential -->
+      <div class="bg-[var(--color-bg)] border border-[var(--color-dark)]/10 rounded-[2rem] p-8 card-lift">
+        <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest mb-4">ESSENTIAL</p>
+        <h3 class="font-heading font-bold text-2xl mb-2">Foundation</h3>
+        <p class="text-[var(--color-dark)]/60 text-sm mb-6">Perfect for businesses beginning their AI search journey.</p>
+        <div class="mb-8">
+          <span class="font-drama italic text-5xl text-[var(--color-dark)]">$1,497</span>
+          <span class="font-mono text-sm text-[var(--color-dark)]/50">/month</span>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8">
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Full AI citation audit (ChatGPT, Perplexity, Google)</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Monthly visibility reporting</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>2 content pieces per month (AI-optimised)</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Monthly strategy call (60 min)</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-dark)]/30">
+            <Icon name="ph:x" class="size-4 mt-0.5 shrink-0" />
+            <span>Entity and knowledge graph work</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-dark)]/30">
+            <Icon name="ph:x" class="size-4 mt-0.5 shrink-0" />
+            <span>Lead attribution dashboard</span>
+          </li>
+        </ul>
+        <a href="/contact/" class="btn-magnetic w-full flex justify-center bg-[var(--color-dark)]/10 text-[var(--color-dark)]
+           px-6 py-3 rounded-full font-semibold text-sm">
+          <span class="relative z-10">Get started</span>
+          <span class="btn-bg bg-[var(--color-dark)]/20 rounded-full"></span>
+        </a>
+      </div>
+
+      <!-- Performance (middle, elevated) -->
+      <div class="bg-[var(--color-primary)] rounded-[2rem] p-8 scale-[1.04] ring-2 ring-[var(--color-accent)] card-lift relative">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+          <span class="bg-[var(--color-accent)] text-white font-mono text-xs px-4 py-1.5 rounded-full tracking-widest">MOST POPULAR</span>
+        </div>
+        <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest mb-4">PERFORMANCE</p>
+        <h3 class="font-heading font-bold text-2xl mb-2 text-[var(--color-bg)]">Growth</h3>
+        <p class="text-[var(--color-bg)]/60 text-sm mb-6">For businesses serious about AI search dominance.</p>
+        <div class="mb-8">
+          <span class="font-drama italic text-5xl text-[var(--color-bg)]">$2,997</span>
+          <span class="font-mono text-sm text-[var(--color-bg)]/50">/month</span>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8">
+          <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Everything in Foundation</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Entity and knowledge graph optimisation</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>5 content pieces per month (AI-optimised)</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Lead attribution dashboard</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Fortnightly strategy calls (60 min)</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/50">
+            <Icon name="ph:x" class="size-4 mt-0.5 shrink-0" />
+            <span>Dedicated consultant (single point of contact)</span>
+          </li>
+        </ul>
+        <a href="/contact/" class="btn-magnetic w-full flex justify-center bg-[var(--color-accent)] text-white
+           px-6 py-3 rounded-full font-semibold text-sm">
+          <span class="relative z-10">{brand.cta}</span>
+          <span class="btn-bg bg-[var(--color-bg)]/20 rounded-full"></span>
+        </a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="bg-[var(--color-bg)] border border-[var(--color-dark)]/10 rounded-[2rem] p-8 card-lift">
+        <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest mb-4">ENTERPRISE</p>
+        <h3 class="font-heading font-bold text-2xl mb-2">Authority</h3>
+        <p class="text-[var(--color-dark)]/60 text-sm mb-6">Full-service AI search dominance for established businesses.</p>
+        <div class="mb-8">
+          <span class="font-drama italic text-5xl text-[var(--color-dark)]">Custom</span>
+        </div>
+        <ul class="flex flex-col gap-3 mb-8">
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Everything in Growth</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Dedicated senior consultant</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Unlimited content production</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Weekly reporting and strategy sessions</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Custom AI platform integrations</span>
+          </li>
+          <li class="flex items-start gap-3 text-sm">
+            <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+            <span>Competitive intelligence and market mapping</span>
+          </li>
+        </ul>
+        <a href="/contact/" class="btn-magnetic w-full flex justify-center bg-[var(--color-dark)] text-[var(--color-bg)]
+           px-6 py-3 rounded-full font-semibold text-sm">
+          <span class="relative z-10">Talk to us</span>
+          <span class="btn-bg bg-[var(--color-accent)] rounded-full"></span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Trust bar -->
+    <div class="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 text-center">
+      <div class="flex items-center gap-2">
+        <Icon name="ph:shield-check-fill" class="size-5 text-[var(--color-accent)]" />
+        <span class="text-sm text-[var(--color-dark)]/70">No lock-in contracts</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <Icon name="ph:calendar" class="size-5 text-[var(--color-accent)]" />
+        <span class="text-sm text-[var(--color-dark)]/70">Free strategy call to start</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <Icon name="ph:chart-line-up" class="size-5 text-[var(--color-accent)]" />
+        <span class="text-sm text-[var(--color-dark)]/70">Results tracked from day one</span>
+      </div>
+    </div>
+  </div>
+</section>

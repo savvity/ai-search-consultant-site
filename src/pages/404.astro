@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/sections/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import { brand } from '../data/brand';
+import { Icon } from 'astro-icon/components';
+---
+<BaseLayout
+  title={`Page Not Found — ${brand.name}`}
+  description="Page not found on AI Search Consultant. Visit our homepage to explore AI search strategy, pricing, and blog, or book a free consultation today."
+>
+  <Navbar />
+  <main class="min-h-[70vh] flex items-center justify-center px-8 py-32">
+    <div class="text-center max-w-lg">
+      <p class="font-mono text-[var(--color-accent)] text-sm tracking-widest mb-4">404</p>
+      <h1 class="font-drama italic text-[clamp(2.5rem,6vw,4.5rem)] leading-tight mb-6">
+        Page not found.
+      </h1>
+      <p class="opacity-60 mb-10 text-lg">
+        The page you're looking for doesn't exist or may have moved.
+      </p>
+      <a href="/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+        <span class="relative z-10 flex items-center gap-2">
+          Back to home <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+      </a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { contactPageSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+import Navbar from '../components/sections/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+
+const schema = contactPageSchema(brand);
+const title = `Contact — ${brand.name}`;
+const description = `Book a free AI search strategy call with ${brand.name}. Discover how to get your business found in ChatGPT, Perplexity, and Google AI Overviews.`;
+---
+<BaseLayout {title} {description} schema={schema}>
+  <Navbar />
+
+  <section class="pt-40 pb-24 bg-[var(--color-bg)]">
+    <div class="max-w-6xl mx-auto px-8 md:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <!-- Left: info -->
+        <div>
+          <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6">Book a Free Strategy Call</p>
+          <h1 class="font-drama italic text-[clamp(2.5rem,5vw,4.5rem)] leading-none text-[var(--color-dark)] mb-8">
+            Let's talk about your AI search visibility.
+          </h1>
+          <p class="text-[var(--color-dark)]/70 text-lg leading-relaxed mb-10">
+            On your free strategy call, we will audit your current AI search presence, identify the biggest gaps, and show you exactly what a tailored engagement would look like. No obligation, no hard sell.
+          </p>
+          <div class="flex flex-col gap-6 mb-10">
+            <div class="flex items-start gap-4">
+              <div class="size-10 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center shrink-0 mt-0.5">
+                <Icon name="ph:clock" class="size-5 text-[var(--color-accent)]" />
+              </div>
+              <div>
+                <p class="font-heading font-bold mb-1">30 minutes</p>
+                <p class="text-sm text-[var(--color-dark)]/60">A focused, practical session. No fluff, no sales pitch.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="size-10 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center shrink-0 mt-0.5">
+                <Icon name="ph:chart-line-up" class="size-5 text-[var(--color-accent)]" />
+              </div>
+              <div>
+                <p class="font-heading font-bold mb-1">Real audit included</p>
+                <p class="text-sm text-[var(--color-dark)]/60">We'll check your actual AI visibility before the call so we arrive with specific findings.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="size-10 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center shrink-0 mt-0.5">
+                <Icon name="ph:envelope" class="size-5 text-[var(--color-accent)]" />
+              </div>
+              <div>
+                <p class="font-heading font-bold mb-1">hello@aisearchconsultant.ai</p>
+                <p class="text-sm text-[var(--color-dark)]/60">Prefer email? We respond within one business day.</p>
+              </div>
+            </div>
+          </div>
+          <!-- Testimonial -->
+          <div class="bg-[var(--color-primary)] rounded-2xl p-6">
+            <Icon name="ph:quotes" class="size-6 text-[var(--color-accent)] mb-3" />
+            <p class="text-[var(--color-bg)]/80 text-sm leading-relaxed italic mb-4">
+              "Within 8 weeks of working with AI Search Consultant, our brand was being cited in ChatGPT responses for our core queries. The leads that came through were the highest intent we'd ever seen."
+            </p>
+            <div class="flex items-center gap-3">
+              <div class="size-8 rounded-full bg-[var(--color-accent)]/20 flex items-center justify-center">
+                <span class="font-mono text-xs text-[var(--color-accent)]">SE</span>
+              </div>
+              <div>
+                <p class="text-[var(--color-bg)] text-xs font-bold">Sarah E.</p>
+                <p class="text-[var(--color-bg)]/40 text-xs">Founder, SaaS Platform</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="bg-[var(--color-bg)] border border-[var(--color-dark)]/10 rounded-[2rem] p-8 shadow-xl">
+          <h2 class="font-heading font-bold text-xl mb-8">Send us a message</h2>
+          <form id="contact-form" class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-semibold mb-2">Name</label>
+              <input id="name" name="name" type="text" required placeholder="Jane Smith"
+                class="w-full px-4 py-3 rounded-xl border border-[var(--color-dark)]/15 bg-[var(--color-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all" />
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-semibold mb-2">Email</label>
+              <input id="email" name="email" type="email" required placeholder="jane@company.com"
+                class="w-full px-4 py-3 rounded-xl border border-[var(--color-dark)]/15 bg-[var(--color-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all" />
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-semibold mb-2">Phone <span class="font-normal opacity-50">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+1 555 000 0000"
+                class="w-full px-4 py-3 rounded-xl border border-[var(--color-dark)]/15 bg-[var(--color-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] transition-all" />
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-semibold mb-2">Message</label>
+              <textarea id="message" name="message" rows="5" required
+                placeholder="Tell us about your business and what you're hoping to achieve with AI search..."
+                class="w-full px-4 py-3 rounded-xl border border-[var(--color-dark)]/15 bg-[var(--color-bg)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] resize-none transition-all"></textarea>
+            </div>
+            <!-- Honeypot: hidden from humans, bots fill it. -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit"
+              class="btn-magnetic w-full bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+              <span class="relative z-10">Book a free strategy call</span>
+              <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+            </button>
+            <p id="form-status" class="hidden text-center text-sm font-medium"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement
+  const status = document.getElementById('form-status')
+  const submitBtn = form?.querySelector('button[type="submit"]') as HTMLButtonElement
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!submitBtn || !status) return
+
+    submitBtn.disabled = true
+    const spanEl = submitBtn.querySelector('span.relative')
+    if (spanEl) spanEl.textContent = 'Sending...'
+    status.classList.add('hidden')
+
+    const data = Object.fromEntries(new FormData(form))
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      })
+
+      const json = await res.json()
+
+      if (!res.ok || json.error) {
+        status.textContent = json.error || 'Something went wrong. Please try again.'
+        status.style.color = 'var(--color-accent)'
+        status.classList.remove('hidden')
+      } else {
+        status.textContent = 'Message sent! We will be in touch within 24 hours.'
+        status.style.color = 'var(--color-accent)'
+        status.classList.remove('hidden')
+        form.reset()
+      }
+    } catch {
+      status.textContent = 'Network error. Please check your connection and try again.'
+      status.style.color = 'var(--color-accent)'
+      status.classList.remove('hidden')
+    } finally {
+      submitBtn.disabled = false
+      const spanEl2 = submitBtn.querySelector('span.relative')
+      if (spanEl2) spanEl2.textContent = 'Book a free strategy call'
+    }
+  })
+</script>

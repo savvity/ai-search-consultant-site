@@ -1,0 +1,75 @@
+---
+import { Icon } from 'astro-icon/components';
+import { brand } from '../../data/brand';
+
+const heroHeading = 'Your business deserves to be';
+const heroDrama = 'found by AI.';
+---
+<section data-hero class="relative h-[100dvh] flex items-end overflow-hidden">
+  <!-- Background image -->
+  <img src="/images/hero-bg.webp" alt="Dark cinematic AI search command center with glowing champagne gold data streams"
+    class="absolute inset-0 w-full h-full object-cover"
+    loading="eager" fetchpriority="high" />
+  <!-- Gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-primary)]/95 via-[var(--color-primary)]/50 to-transparent"></div>
+  <!-- Floating stats bar -->
+  <div class="absolute top-1/3 right-8 md:right-16 z-10 hidden md:flex flex-col gap-4">
+    <div class="glass rounded-2xl px-5 py-4 text-right">
+      <p class="font-mono text-xs text-[var(--color-accent)] mb-1">ChatGPT Citations</p>
+      <p class="font-heading font-bold text-2xl text-[var(--color-bg)]">+340%</p>
+    </div>
+    <div class="glass rounded-2xl px-5 py-4 text-right">
+      <p class="font-mono text-xs text-[var(--color-accent)] mb-1">AI-Driven Leads</p>
+      <p class="font-heading font-bold text-2xl text-[var(--color-bg)]">+218%</p>
+    </div>
+    <div class="glass rounded-2xl px-5 py-4 text-right">
+      <p class="font-mono text-xs text-[var(--color-accent)] mb-1">Perplexity Visibility</p>
+      <p class="font-heading font-bold text-2xl text-[var(--color-bg)]">+192%</p>
+    </div>
+  </div>
+  <!-- Content bottom-left -->
+  <div class="relative z-10 px-8 md:px-16 pb-16 md:pb-24 max-w-5xl">
+    <p class="font-mono text-sm text-[var(--color-accent)] mb-4 tracking-widest uppercase" data-hero-text>
+      AI Search Consulting
+    </p>
+    <p data-hero-text class="font-heading font-bold text-3xl md:text-5xl text-[var(--color-bg)]/80 mb-2 tracking-tight">
+      {heroHeading}
+    </p>
+    <h1 data-hero-text class="font-drama italic text-[clamp(4rem,10vw,9rem)] leading-none text-[var(--color-bg)] mb-8">
+      {heroDrama}
+    </h1>
+    <p data-hero-text class="text-[var(--color-bg)]/70 text-lg md:text-xl max-w-xl mb-10 leading-relaxed">
+      We get your business cited, recommended, and discovered in ChatGPT, Perplexity, and Google AI Overviews. Real visibility. Real leads.
+    </p>
+    <div data-hero-text class="flex flex-col sm:flex-row gap-4">
+      <a href="/contact/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white
+         px-8 py-4 rounded-full text-lg font-semibold">
+        <span class="relative z-10 flex items-center gap-2">
+          {brand.cta} <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+      </a>
+      <a href="/services/" class="inline-flex items-center gap-2 px-8 py-4 rounded-full text-lg font-semibold
+         border border-[var(--color-bg)]/30 text-[var(--color-bg)] hover:border-[var(--color-accent)] transition-colors">
+        See our services <Icon name="ph:arrow-square-out" class="size-5" />
+      </a>
+    </div>
+  </div>
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50">
+    <span class="font-mono text-xs text-[var(--color-bg)] tracking-widest">SCROLL</span>
+    <div class="w-px h-12 bg-gradient-to-b from-[var(--color-bg)] to-transparent"></div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  document.addEventListener('astro:page-load', () => {
+    const ctx = gsap.context(() => {
+      gsap.from('[data-hero-text]', {
+        y: 40, opacity: 0, duration: 1.1, stagger: 0.12, ease: 'power3.out', delay: 0.2,
+      });
+    });
+    document.addEventListener('astro:after-swap', () => ctx.revert(), { once: true });
+  });
+</script>

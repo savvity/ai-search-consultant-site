@@ -1,0 +1,58 @@
+---
+import { Icon } from 'astro-icon/components';
+import { brand } from '../../data/brand';
+---
+<header>
+  <nav id="site-nav" data-transparent
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 flex items-center gap-8
+           px-6 py-3 rounded-full border transition-all duration-300 w-max">
+    <!-- Logo -->
+    <a href="/" class="font-heading font-bold text-lg tracking-tight link-lift whitespace-nowrap">
+      {brand.name}
+    </a>
+    <!-- Desktop nav -->
+    <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <li><a href="/services/" class="link-lift opacity-70 hover:opacity-100 transition-opacity">Services</a></li>
+      <li><a href="/about/" class="link-lift opacity-70 hover:opacity-100 transition-opacity">About</a></li>
+      <li><a href="/blog/" class="link-lift opacity-70 hover:opacity-100 transition-opacity">Blog</a></li>
+      <li><a href="/pricing/" class="link-lift opacity-70 hover:opacity-100 transition-opacity">Pricing</a></li>
+    </ul>
+    <!-- CTA -->
+    <a href="/contact/" class="btn-magnetic hidden md:flex bg-[var(--color-accent)] text-white
+       px-5 py-2 rounded-full text-sm font-semibold whitespace-nowrap">
+      <span class="relative z-10">Book a Call</span>
+      <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+    </a>
+    <!-- Mobile hamburger -->
+    <button id="nav-toggle" class="md:hidden" aria-label="Toggle menu">
+      <Icon name="ph:list" class="size-6" />
+    </button>
+  </nav>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden fixed inset-0 z-40 glass flex flex-col items-center justify-center gap-8">
+    <button id="nav-close" class="absolute top-6 right-6"><Icon name="ph:x" class="size-6" /></button>
+    <a href="/services/" class="text-2xl font-semibold">Services</a>
+    <a href="/about/" class="text-2xl font-semibold">About</a>
+    <a href="/blog/" class="text-2xl font-semibold">Blog</a>
+    <a href="/pricing/" class="text-2xl font-semibold">Pricing</a>
+    <a href="/contact/" class="btn-magnetic bg-[var(--color-accent)] text-white px-8 py-3 rounded-full text-lg font-semibold">
+      <span class="relative z-10">{brand.cta}</span>
+      <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+    </a>
+  </div>
+</header>
+
+<script>
+  // Navbar morph
+  const nav = document.getElementById('site-nav');
+  const hero = document.querySelector('[data-hero]');
+  if (nav && hero) {
+    new IntersectionObserver(([e]) => nav.toggleAttribute('data-transparent', e.isIntersecting), { threshold: 0.1 }).observe(hero);
+  }
+  // Mobile menu
+  const toggle = document.getElementById('nav-toggle');
+  const close = document.getElementById('nav-close');
+  const menu = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => menu?.classList.remove('hidden'));
+  close?.addEventListener('click', () => menu?.classList.add('hidden'));
+</script>

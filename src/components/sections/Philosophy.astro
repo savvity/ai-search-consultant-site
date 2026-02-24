@@ -1,0 +1,76 @@
+---
+---
+<section data-philosophy class="relative overflow-hidden py-32 md:py-48 bg-[var(--color-primary)]">
+  <!-- Texture overlay -->
+  <img src="/images/texture-bg.webp" alt=""
+    class="philosophy-texture absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none"
+    loading="lazy" />
+  <div class="relative z-10 max-w-5xl mx-auto px-8 md:px-16">
+    <p class="font-mono text-sm text-[var(--color-bg)]/40 mb-8">
+      Most consultants focus on: keywords, backlinks, and yesterday's search algorithms.
+    </p>
+    <h2 data-philosophy-headline
+      class="font-drama italic text-[clamp(2.5rem,6vw,5.5rem)] leading-tight text-[var(--color-bg)]">
+      We focus on: the <span class="text-[var(--color-accent)]">AI systems</span> that answer your customers right now.
+    </h2>
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="border-t border-[var(--color-bg)]/10 pt-8">
+        <p class="font-mono text-xs text-[var(--color-accent)] mb-3 tracking-widest">01</p>
+        <p class="font-heading font-bold text-[var(--color-bg)] mb-2">AI-native methodology</p>
+        <p class="text-sm text-[var(--color-bg)]/50 leading-relaxed">Built for how AI systems actually source, evaluate, and surface information. Not adapted from old SEO playbooks.</p>
+      </div>
+      <div class="border-t border-[var(--color-bg)]/10 pt-8">
+        <p class="font-mono text-xs text-[var(--color-accent)] mb-3 tracking-widest">02</p>
+        <p class="font-heading font-bold text-[var(--color-bg)] mb-2">Citation-first thinking</p>
+        <p class="text-sm text-[var(--color-bg)]/50 leading-relaxed">We engineer your content and authority signals so AI systems choose you as the trusted source, not a competitor.</p>
+      </div>
+      <div class="border-t border-[var(--color-bg)]/10 pt-8">
+        <p class="font-mono text-xs text-[var(--color-accent)] mb-3 tracking-widest">03</p>
+        <p class="font-heading font-bold text-[var(--color-bg)] mb-2">Revenue accountability</p>
+        <p class="text-sm text-[var(--color-bg)]/50 leading-relaxed">Every visibility metric traces back to pipeline. We track what drives real business outcomes, not vanity numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  document.addEventListener('astro:page-load', () => {
+    const ctx = gsap.context(() => {
+      // Parallax on texture
+      gsap.to('.philosophy-texture', {
+        yPercent: -20,
+        scrollTrigger: {
+          trigger: '[data-philosophy]',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+      // Word-by-word reveal on headline
+      const headline = document.querySelector('[data-philosophy-headline]');
+      if (headline) {
+        const originalHTML = headline.innerHTML;
+        const textContent = headline.textContent ?? '';
+        const words = textContent.split(' ');
+        // We need to preserve the span with accent color
+        // Instead animate the whole headline with a clip reveal
+        gsap.from(headline, {
+          opacity: 0,
+          y: 30,
+          duration: 1.2,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: headline,
+            start: 'top 80%',
+          },
+        });
+        void words; // suppress unused warning
+        void originalHTML;
+      }
+    });
+    document.addEventListener('astro:after-swap', () => ctx.revert(), { once: true });
+  });
+</script>

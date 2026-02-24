@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pricingPageSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+import Navbar from '../components/sections/Navbar.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Footer from '../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+import { faqSchema } from '../lib/schema';
+
+const tiers = [
+  {
+    name: 'Foundation',
+    description: 'Perfect for businesses beginning their AI search journey. Includes full audit, monthly reporting, and 2 AI-optimised content pieces per month.',
+    price: '1497',
+    currency: 'USD',
+    billingPeriod: 'monthly',
+  },
+  {
+    name: 'Growth',
+    description: 'For businesses serious about AI search dominance. Includes everything in Foundation plus entity optimisation, lead attribution, and 5 content pieces per month.',
+    price: '2997',
+    currency: 'USD',
+    billingPeriod: 'monthly',
+  },
+  {
+    name: 'Authority',
+    description: 'Full-service AI search dominance for established businesses. Custom pricing includes dedicated senior consultant, unlimited content, and weekly reporting.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'How long before I see results?',
+    answer: 'Most clients see measurable increases in AI citations within 60 to 90 days. Lead attribution improvements typically follow within the next 30 days as brand recognition compounds. The exact timeline depends on your starting point and competitive landscape.',
+  },
+  {
+    question: 'How is this different from traditional SEO?',
+    answer: 'Traditional SEO optimises for ranking positions in blue-link search results. AI search optimisation focuses on being cited, recommended, and used as a source by AI systems like ChatGPT and Perplexity. The signals that drive each are different: entity authority, structured knowledge, and content quality matter more than backlink volume.',
+  },
+  {
+    question: 'Do I need to be on Google to benefit from AI search?',
+    answer: 'Not necessarily. ChatGPT and Perplexity source information from a wide range of signals including your website, third-party mentions, structured data, and knowledge graph presence. We build authority across all the sources AI systems trust.',
+  },
+  {
+    question: 'What if my industry is niche?',
+    answer: 'Niche industries often have less competition in AI search, which means your brand can establish authority faster. We have experience across B2B SaaS, professional services, healthcare, finance, and e-commerce. We tailor every strategy to your specific market.',
+  },
+  {
+    question: 'Can I cancel anytime?',
+    answer: 'Yes. All engagements are month-to-month with no lock-in contracts. We earn your continued business through results, not contractual obligation.',
+  },
+  {
+    question: 'What do you need from us to get started?',
+    answer: 'Access to your analytics, a brief about your business goals, and about 30 minutes for the initial strategy call. We do the heavy lifting from there.',
+  },
+];
+
+const pricingSchema = pricingPageSchema(brand, tiers);
+const faqSchemaData = faqSchema(faqs);
+const title = `Pricing — ${brand.name}`;
+const description = `Transparent AI search consulting pricing from ${brand.name}. Three tiers from $1,497/month with no lock-in contracts. Start with a free strategy call.`;
+---
+<BaseLayout {title} {description} schema={[pricingSchema, faqSchemaData]}>
+  <Navbar />
+
+  <!-- Pricing section header -->
+  <section class="pt-40 pb-4 bg-[var(--color-primary)] relative overflow-hidden">
+    <img src="/images/texture-bg.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-5 pointer-events-none" loading="lazy" />
+    <div class="relative z-10 max-w-5xl mx-auto px-8 md:px-16 text-center">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6">Pricing</p>
+      <h1 class="font-drama italic text-[clamp(3rem,7vw,6rem)] leading-none text-[var(--color-bg)] mb-8">
+        Clear, honest pricing.
+      </h1>
+      <p class="text-[var(--color-bg)]/70 text-xl max-w-2xl mx-auto leading-relaxed">
+        No hidden fees. No vanity metrics. Just AI search visibility that drives real business results.
+      </p>
+    </div>
+  </section>
+
+  <Pricing />
+
+  <!-- FAQ -->
+  <section class="py-24 bg-[var(--color-primary)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6 text-center">FAQ</p>
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-bg)] text-center mb-16">
+        Common questions.
+      </h2>
+      <div class="flex flex-col">
+        {faqs.map((faq) => (
+          <details class="group border-t border-[var(--color-bg)]/10 py-6 cursor-pointer">
+            <summary class="flex items-center justify-between font-heading font-bold text-[var(--color-bg)] list-none">
+              {faq.question}
+              <Icon name="ph:plus" class="size-5 text-[var(--color-accent)] group-open:rotate-45 transition-transform duration-200 shrink-0 ml-4" />
+            </summary>
+            <p class="mt-4 text-[var(--color-bg)]/60 text-sm leading-relaxed">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-24 bg-[var(--color-bg)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16 text-center">
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight mb-6">
+        Not sure which plan is right?
+      </h2>
+      <p class="text-[var(--color-dark)]/60 mb-10 text-lg">
+        Start with a free strategy call. We'll recommend the right engagement based on your goals and current visibility.
+      </p>
+      <a href="/contact/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+        <span class="relative z-10 flex items-center gap-2">
+          Book a free strategy call <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

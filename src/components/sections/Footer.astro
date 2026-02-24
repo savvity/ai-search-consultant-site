@@ -1,0 +1,69 @@
+---
+import { Icon } from 'astro-icon/components';
+import { brand } from '../../data/brand';
+---
+<footer class="bg-[var(--color-primary)] rounded-t-[4rem] text-[var(--color-bg)] py-16 px-8 md:px-16">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      <!-- Brand column -->
+      <div>
+        <p class="font-heading font-bold text-xl mb-3">{brand.name}</p>
+        <p class="text-[var(--color-bg)]/60 text-sm leading-relaxed max-w-xs mb-6">
+          {brand.tagline}. Getting businesses found in ChatGPT, Perplexity, and Google AI Overviews.
+        </p>
+        <!-- System status -->
+        <div class="flex items-center gap-2">
+          <span class="relative flex size-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full size-2 bg-green-400"></span>
+          </span>
+          <span class="font-mono text-xs text-green-400">System Operational</span>
+        </div>
+      </div>
+      <!-- Nav links column -->
+      <div>
+        <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest mb-6">NAVIGATION</p>
+        <ul class="flex flex-col gap-3">
+          <li><a href="/" class="text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">Home</a></li>
+          <li><a href="/services/" class="text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">Services</a></li>
+          <li><a href="/about/" class="text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">About</a></li>
+          <li><a href="/pricing/" class="text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">Pricing</a></li>
+          <li><a href="/blog/" class="text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">Blog</a></li>
+          <li><a href="/contact/" class="text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">Contact</a></li>
+        </ul>
+      </div>
+      <!-- Legal and contact column -->
+      <div>
+        <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest mb-6">GET IN TOUCH</p>
+        <div class="flex flex-col gap-3 mb-8">
+          <a href={`mailto:${brand.email}`} class="flex items-center gap-2 text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">
+            <Icon name="ph:envelope" class="size-4 text-[var(--color-accent)]" />
+            {brand.email}
+          </a>
+          <a href="/contact/" class="flex items-center gap-2 text-[var(--color-bg)]/70 hover:text-[var(--color-bg)] transition-colors text-sm link-lift">
+            <Icon name="ph:calendar" class="size-4 text-[var(--color-accent)]" />
+            Book a free strategy call
+          </a>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://linkedin.com" aria-label="LinkedIn" class="size-9 rounded-full border border-[var(--color-bg)]/10 flex items-center justify-center hover:border-[var(--color-accent)] transition-colors link-lift">
+            <Icon name="ph:linkedin-logo" class="size-4" />
+          </a>
+          <a href="https://twitter.com" aria-label="Twitter / X" class="size-9 rounded-full border border-[var(--color-bg)]/10 flex items-center justify-center hover:border-[var(--color-accent)] transition-colors link-lift">
+            <Icon name="ph:x-logo" class="size-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Bottom bar -->
+    <div class="border-t border-[var(--color-bg)]/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-[var(--color-bg)]/40">
+        &copy; {new Date().getFullYear()} {brand.name}. All rights reserved.
+      </p>
+      <div class="flex gap-6">
+        <a href="/privacy/" class="font-mono text-xs text-[var(--color-bg)]/40 hover:text-[var(--color-bg)]/70 transition-colors">Privacy Policy</a>
+        <a href="/terms/" class="font-mono text-xs text-[var(--color-bg)]/40 hover:text-[var(--color-bg)]/70 transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>

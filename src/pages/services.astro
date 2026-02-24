@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { servicesPageSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+import { services } from '../data/services';
+import Navbar from '../components/sections/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+
+const servicesForSchema = services.map((s) => ({
+  name: s.name,
+  description: s.description,
+  url: `${brand.url}/services/${s.slug}/`,
+}));
+const schema = servicesPageSchema(brand, servicesForSchema);
+const title = `Services — ${brand.name}`;
+const description = `AI search strategy, monitoring, and ROI reporting to make your brand the answer AI recommends across ChatGPT, Perplexity, and Google AI Overviews.`;
+---
+<BaseLayout {title} {description} schema={schema}>
+  <Navbar />
+
+  <!-- Hero -->
+  <section class="pt-40 pb-24 bg-[var(--color-primary)] relative overflow-hidden">
+    <img src="/images/texture-bg.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-5 pointer-events-none" loading="lazy" />
+    <div class="relative z-10 max-w-5xl mx-auto px-8 md:px-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6">Our Services</p>
+      <h1 class="font-drama italic text-[clamp(3rem,7vw,6rem)] leading-none text-[var(--color-bg)] mb-8">
+        Everything you need<br />to dominate AI search.
+      </h1>
+      <p class="text-[var(--color-bg)]/70 text-xl max-w-2xl leading-relaxed">
+        Three core services. All built around making your business the answer AI systems give when your customers ask the questions that matter most.
+      </p>
+    </div>
+  </section>
+
+  <!-- Services list -->
+  <section class="py-24 bg-[var(--color-bg)]">
+    <div class="max-w-5xl mx-auto px-8 md:px-16">
+      <div class="flex flex-col">
+        {services.map((service, i) => (
+          <div class="border-t border-[var(--color-dark)]/10 py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div>
+              <div class="flex items-center gap-4 mb-6">
+                <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest">0{i + 1}</p>
+                <div class="size-10 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center">
+                  <Icon name={service.icon} class="size-5 text-[var(--color-accent)]" />
+                </div>
+              </div>
+              <h2 class="font-heading font-bold text-3xl mb-4">{service.name}</h2>
+              <p class="text-[var(--color-dark)]/60 leading-relaxed">{service.description}</p>
+            </div>
+            <div class="bg-[var(--color-primary)] rounded-2xl p-8">
+              <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest mb-4">WHAT YOU GET</p>
+              <ul class="flex flex-col gap-3">
+                {i === 0 && (
+                  <>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>ChatGPT citation audit and gap analysis</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Perplexity and Google AI Overview assessment</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Custom AI-native content and authority strategy</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Competitor visibility benchmarking</span>
+                    </li>
+                  </>
+                )}
+                {i === 1 && (
+                  <>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Monthly citation tracking across all AI platforms</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Brand mention monitoring and trend analysis</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Discovery traffic attribution reporting</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Transparent progress dashboards</span>
+                    </li>
+                  </>
+                )}
+                {i === 2 && (
+                  <>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>AI-sourced lead tracking and attribution</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Revenue impact reporting tied to AI search</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Quarterly business review and strategy sessions</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-[var(--color-bg)]/80">
+                      <Icon name="ph:check-circle-fill" class="size-4 text-[var(--color-accent)] mt-0.5 shrink-0" />
+                      <span>Continuous optimisation as AI platforms evolve</span>
+                    </li>
+                  </>
+                )}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 bg-[var(--color-primary)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16 text-center">
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-bg)] mb-6">
+        Start with a free strategy call.
+      </h2>
+      <p class="text-[var(--color-bg)]/60 mb-10 text-lg">
+        We'll audit your AI search visibility and show you exactly where the opportunity is. No obligation.
+      </p>
+      <a href="/contact/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+        <span class="relative z-10 flex items-center gap-2">
+          Book a free strategy call <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-bg)]/20 rounded-full"></span>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

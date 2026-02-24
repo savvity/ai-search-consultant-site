@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogPostSchema, breadcrumbSchema } from '../../lib/schema';
+import { brand } from '../../data/brand';
+import Navbar from '../../components/sections/Navbar.astro';
+import Footer from '../../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.data.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const postSchema = blogPostSchema(brand, {
+  title: post.data.title,
+  slug: post.data.slug,
+  description: post.data.description,
+  publishDate: post.data.publishDate,
+  author: post.data.author,
+});
+
+const crumbSchema = breadcrumbSchema(brand.url, [
+  { name: 'Home', url: `${brand.url}/` },
+  { name: 'Blog', url: `${brand.url}/blog/` },
+  { name: post.data.title, url: `${brand.url}/blog/${post.data.slug}/` },
+]);
+
+const title = `${post.data.title} — ${brand.name}`;
+---
+<BaseLayout title={title} description={post.data.description} schema={[postSchema, crumbSchema]}>
+  <Navbar />
+
+  <!-- Hero -->
+  <section class="pt-40 pb-16 bg-[var(--color-primary)] relative overflow-hidden">
+    <img src="/images/texture-bg.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-5 pointer-events-none" loading="lazy" />
+    <div class="relative z-10 max-w-3xl mx-auto px-8 md:px-16">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 font-mono text-xs text-[var(--color-bg)]/40 mb-8">
+        <a href="/" class="hover:text-[var(--color-bg)]/70 transition-colors">Home</a>
+        <Icon name="ph:caret-right" class="size-3" />
+        <a href="/blog/" class="hover:text-[var(--color-bg)]/70 transition-colors">Blog</a>
+        <Icon name="ph:caret-right" class="size-3" />
+        <span class="text-[var(--color-bg)]/60 truncate max-w-[200px]">{post.data.title}</span>
+      </nav>
+      <div class="flex items-center gap-3 mb-6">
+        <span class="font-mono text-xs text-[var(--color-accent)] bg-[var(--color-accent)]/20 px-3 py-1 rounded-full">
+          {post.data.category}
+        </span>
+        <time class="font-mono text-xs text-[var(--color-bg)]/40">
+          {post.data.publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+        </time>
+      </div>
+      <h1 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-bg)] mb-6">
+        {post.data.title}
+      </h1>
+      <p class="text-[var(--color-bg)]/70 text-lg leading-relaxed mb-6">{post.data.description}</p>
+      <p class="font-mono text-xs text-[var(--color-bg)]/40">By {post.data.author}</p>
+    </div>
+  </section>
+
+  <!-- Article content -->
+  <section class="py-16 bg-[var(--color-bg)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16">
+      <div class="prose prose-lg max-w-none
+        prose-headings:font-heading prose-headings:font-bold prose-headings:text-[var(--color-dark)]
+        prose-p:text-[var(--color-dark)]/70 prose-p:leading-relaxed
+        prose-a:text-[var(--color-accent)] prose-a:no-underline hover:prose-a:underline
+        prose-strong:text-[var(--color-dark)]
+        prose-li:text-[var(--color-dark)]/70
+        prose-ul:marker:text-[var(--color-accent)]
+        prose-hr:border-[var(--color-dark)]/10
+        prose-blockquote:border-[var(--color-accent)] prose-blockquote:text-[var(--color-dark)]/60">
+        <Content />
+      </div>
+
+      <!-- Tags -->
+      {post.data.tags && (
+        <div class="mt-12 pt-8 border-t border-[var(--color-dark)]/10">
+          <div class="flex flex-wrap gap-2">
+            {post.data.tags.map((tag) => (
+              <span class="font-mono text-xs text-[var(--color-dark)]/50 border border-[var(--color-dark)]/10 px-3 py-1 rounded-full">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 bg-[var(--color-primary)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16 text-center">
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,3.5rem)] leading-tight text-[var(--color-bg)] mb-6">
+        Ready to put this into practice?
+      </h2>
+      <p class="text-[var(--color-bg)]/60 mb-10">
+        Book a free strategy call. We'll audit your AI search visibility and show you exactly what to do next.
+      </p>
+      <a href="/contact/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+        <span class="relative z-10 flex items-center gap-2">
+          {brand.cta} <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-bg)]/20 rounded-full"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Back to blog -->
+  <div class="bg-[var(--color-bg)] py-8 text-center">
+    <a href="/blog/" class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-dark)]/60 hover:text-[var(--color-dark)] transition-colors">
+      <Icon name="ph:arrow-left-bold" class="size-4" />
+      Back to all articles
+    </a>
+  </div>
+
+  <Footer />
+</BaseLayout>

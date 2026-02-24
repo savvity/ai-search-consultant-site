@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogIndexSchema } from '../../lib/schema';
+import { brand } from '../../data/brand';
+import Navbar from '../../components/sections/Navbar.astro';
+import Footer from '../../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+
+const schema = blogIndexSchema(brand);
+const title = `Blog — ${brand.name}`;
+const description = `Insights, strategy guides, and updates on AI search optimisation from ${brand.name}. Learn how to get your business found in ChatGPT, Perplexity, and Google AI Overviews.`;
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+---
+<BaseLayout {title} {description} schema={schema}>
+  <Navbar />
+
+  <!-- Hero -->
+  <section class="pt-40 pb-24 bg-[var(--color-primary)] relative overflow-hidden">
+    <img src="/images/texture-bg.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-5 pointer-events-none" loading="lazy" />
+    <div class="relative z-10 max-w-5xl mx-auto px-8 md:px-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6">Insights</p>
+      <h1 class="font-drama italic text-[clamp(3rem,7vw,6rem)] leading-none text-[var(--color-bg)] mb-8">
+        The AI search playbook.
+      </h1>
+      <p class="text-[var(--color-bg)]/70 text-xl max-w-2xl leading-relaxed">
+        Practical guides, research, and strategy from the team at AI Search Consultant. Everything you need to understand and win the AI search era.
+      </p>
+    </div>
+  </section>
+
+  <!-- Posts grid -->
+  <section class="py-24 bg-[var(--color-bg)]">
+    <div class="max-w-5xl mx-auto px-8 md:px-16">
+      <div class="flex flex-col gap-12">
+        {posts.map((post, i) => (
+          <article class={`grid grid-cols-1 md:grid-cols-2 gap-8 items-start pb-12 ${i < posts.length - 1 ? 'border-b border-[var(--color-dark)]/10' : ''}`}>
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="font-mono text-xs text-[var(--color-accent)] bg-[var(--color-accent)]/10 px-3 py-1 rounded-full">
+                  {post.data.category}
+                </span>
+                <time class="font-mono text-xs text-[var(--color-dark)]/40">
+                  {post.data.publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                </time>
+              </div>
+              <h2 class="font-heading font-bold text-2xl mb-3 leading-tight">
+                <a href={`/blog/${post.data.slug}/`} class="hover:text-[var(--color-accent)] transition-colors">
+                  {post.data.title}
+                </a>
+              </h2>
+              <p class="text-[var(--color-dark)]/60 leading-relaxed mb-4 text-sm">{post.data.description}</p>
+            </div>
+            <div class="flex flex-col gap-4">
+              {post.data.tags && (
+                <div class="flex flex-wrap gap-2">
+                  {post.data.tags.map((tag) => (
+                    <span class="font-mono text-xs text-[var(--color-dark)]/50 border border-[var(--color-dark)]/10 px-2 py-1 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <a href={`/blog/${post.data.slug}/`}
+                class="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:gap-3 transition-all">
+                Read article <Icon name="ph:arrow-right-bold" class="size-4" />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section class="py-24 bg-[var(--color-primary)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16 text-center">
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-bg)] mb-6">
+        Want the strategy, not just the theory?
+      </h2>
+      <p class="text-[var(--color-bg)]/60 mb-10 text-lg">
+        Book a free strategy call and we'll apply these insights directly to your business.
+      </p>
+      <a href="/contact/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+        <span class="relative z-10 flex items-center gap-2">
+          Book a free strategy call <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-bg)]/20 rounded-full"></span>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

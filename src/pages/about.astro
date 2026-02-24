@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { aboutPageSchema } from '../lib/schema';
+import { brand } from '../data/brand';
+import Navbar from '../components/sections/Navbar.astro';
+import Footer from '../components/sections/Footer.astro';
+import { Icon } from 'astro-icon/components';
+
+const schema = aboutPageSchema(brand);
+const title = `About — ${brand.name}`;
+const description = `Learn about ${brand.name}: the AI search consulting firm that gets businesses found in ChatGPT, Perplexity, and Google AI Overviews through expert-led strategy and proven methodology.`;
+---
+<BaseLayout {title} {description} schema={schema}>
+  <Navbar />
+
+  <!-- Hero section -->
+  <section class="pt-40 pb-24 bg-[var(--color-primary)] relative overflow-hidden">
+    <img src="/images/texture-bg.webp" alt="" class="absolute inset-0 w-full h-full object-cover opacity-5 pointer-events-none" loading="lazy" />
+    <div class="relative z-10 max-w-5xl mx-auto px-8 md:px-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6">About Us</p>
+      <h1 class="font-drama italic text-[clamp(3rem,7vw,6rem)] leading-none text-[var(--color-bg)] mb-8">
+        We built this practice<br />for the AI era.
+      </h1>
+      <p class="text-[var(--color-bg)]/70 text-xl max-w-2xl leading-relaxed">
+        AI Search Consultant was founded when we noticed something most agencies missed: AI systems like ChatGPT and Perplexity were becoming primary discovery channels, and almost no one was optimising for them.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission section -->
+  <section class="py-24 bg-[var(--color-bg)]">
+    <div class="max-w-5xl mx-auto px-8 md:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+        <div>
+          <h2 class="font-heading font-bold text-3xl mb-6">Our mission</h2>
+          <p class="text-[var(--color-dark)]/70 leading-relaxed mb-4">
+            We exist to help businesses claim their rightful place in AI-powered search. As ChatGPT, Perplexity, and Google AI Overviews become the starting point for purchase decisions, the businesses that appear as trusted sources will win. Those that don't will be invisible.
+          </p>
+          <p class="text-[var(--color-dark)]/70 leading-relaxed">
+            Our consultants spend every day studying how AI systems source, evaluate, and surface information. We translate that expertise into concrete strategies that drive real business outcomes: more citations, more leads, more revenue.
+          </p>
+        </div>
+        <div class="flex flex-col gap-6">
+          <div class="border-l-2 border-[var(--color-accent)] pl-6">
+            <p class="font-mono text-xs text-[var(--color-accent)] mb-2 tracking-widest">FOUNDED</p>
+            <p class="font-heading font-bold text-2xl">{brand.foundingYear}</p>
+          </div>
+          <div class="border-l-2 border-[var(--color-accent)] pl-6">
+            <p class="font-mono text-xs text-[var(--color-accent)] mb-2 tracking-widest">FOCUS</p>
+            <p class="font-heading font-bold text-2xl">100% AI Search</p>
+          </div>
+          <div class="border-l-2 border-[var(--color-accent)] pl-6">
+            <p class="font-mono text-xs text-[var(--color-accent)] mb-2 tracking-widest">PLATFORMS</p>
+            <p class="font-heading font-bold text-2xl">ChatGPT, Perplexity, Google</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values section -->
+  <section class="py-24 bg-[var(--color-primary)]">
+    <div class="max-w-5xl mx-auto px-8 md:px-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-6">What we believe</p>
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-bg)] mb-16">
+        Principles that guide every engagement.
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-[var(--color-bg)]/5 rounded-2xl p-8">
+          <Icon name="ph:brain" class="size-8 text-[var(--color-accent)] mb-4" />
+          <h3 class="font-heading font-bold text-lg text-[var(--color-bg)] mb-3">AI-first, always</h3>
+          <p class="text-[var(--color-bg)]/60 text-sm leading-relaxed">We don't retrofit traditional SEO for AI. We built our methodology from the ground up for how AI systems actually work: retrieval-augmented generation, entity recognition, and source credibility signals.</p>
+        </div>
+        <div class="bg-[var(--color-bg)]/5 rounded-2xl p-8">
+          <Icon name="ph:chart-line-up" class="size-8 text-[var(--color-accent)] mb-4" />
+          <h3 class="font-heading font-bold text-lg text-[var(--color-bg)] mb-3">Measurable over memorable</h3>
+          <p class="text-[var(--color-bg)]/60 text-sm leading-relaxed">We track citations, mentions, and AI-sourced leads from day one. If we can't measure it and tie it back to your business, we don't promise it.</p>
+        </div>
+        <div class="bg-[var(--color-bg)]/5 rounded-2xl p-8">
+          <Icon name="ph:lightning-fill" class="size-8 text-[var(--color-accent)] mb-4" />
+          <h3 class="font-heading font-bold text-lg text-[var(--color-bg)] mb-3">Speed creates compounding advantage</h3>
+          <p class="text-[var(--color-bg)]/60 text-sm leading-relaxed">The businesses that establish AI search authority now will be very difficult to displace later. We move fast so our clients build moats while competitors are still debating strategy.</p>
+        </div>
+        <div class="bg-[var(--color-bg)]/5 rounded-2xl p-8">
+          <Icon name="ph:handshake" class="size-8 text-[var(--color-accent)] mb-4" />
+          <h3 class="font-heading font-bold text-lg text-[var(--color-bg)] mb-3">Partnership over vendor</h3>
+          <p class="text-[var(--color-bg)]/60 text-sm leading-relaxed">We treat your business objectives as our own. Our reporting is transparent, our methodologies are explained, and we welcome hard questions because that's how trust is built.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA section -->
+  <section class="py-24 bg-[var(--color-bg)]">
+    <div class="max-w-3xl mx-auto px-8 md:px-16 text-center">
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight mb-6">
+        Ready to get found in the AI era?
+      </h2>
+      <p class="text-[var(--color-dark)]/60 mb-10 text-lg">
+        Start with a free strategy call. We'll audit your current AI search visibility and show you exactly where the opportunity is.
+      </p>
+      <a href="/contact/" class="btn-magnetic inline-flex bg-[var(--color-accent)] text-white px-8 py-4 rounded-full font-semibold text-lg">
+        <span class="relative z-10 flex items-center gap-2">
+          {brand.cta} <Icon name="ph:arrow-right-bold" class="size-5" />
+        </span>
+        <span class="btn-bg bg-[var(--color-dark)] rounded-full"></span>
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>

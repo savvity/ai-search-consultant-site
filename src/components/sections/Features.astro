@@ -1,0 +1,229 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+<section class="py-24 md:py-32 bg-[var(--color-bg)]">
+  <div class="max-w-7xl mx-auto px-8 md:px-16">
+    <!-- Section header -->
+    <div class="mb-16">
+      <p class="font-mono text-xs text-[var(--color-accent)] tracking-widest uppercase mb-4">Why AI Search Consultant</p>
+      <h2 class="font-drama italic text-[clamp(2rem,5vw,4rem)] leading-tight text-[var(--color-dark)] max-w-2xl">
+        Three pillars of AI search dominance.
+      </h2>
+    </div>
+
+    <!-- Three interactive cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Card 1: Diagnostic Shuffler — Expert-Led AI Search -->
+      <div class="bg-[var(--color-bg)] border border-[var(--color-dark)]/10 rounded-[2rem] shadow-xl p-8 min-h-[340px] flex flex-col card-lift">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="size-10 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center">
+            <Icon name="ph:brain" class="size-5 text-[var(--color-accent)]" />
+          </div>
+          <p class="font-heading font-bold text-sm">Expert-Led Strategy</p>
+        </div>
+        <p class="text-sm text-[var(--color-dark)]/60 mb-6">Our consultants identify exactly where your brand needs to appear:</p>
+        <!-- Shuffler container -->
+        <div id="shuffler" class="relative flex-1 overflow-hidden">
+          <div class="shuffler-card absolute inset-x-0 top-0 bg-[var(--color-primary)] rounded-2xl p-4 transition-all duration-500">
+            <p class="font-mono text-xs text-[var(--color-accent)] mb-2">ChatGPT</p>
+            <p class="text-[var(--color-bg)] text-sm font-medium">Your brand cited in AI answers for high-intent queries</p>
+          </div>
+          <div class="shuffler-card absolute inset-x-0 top-0 bg-[var(--color-primary)] rounded-2xl p-4 transition-all duration-500 translate-y-full opacity-0">
+            <p class="font-mono text-xs text-[var(--color-accent)] mb-2">Perplexity</p>
+            <p class="text-[var(--color-bg)] text-sm font-medium">Deep source credibility driving trusted recommendations</p>
+          </div>
+          <div class="shuffler-card absolute inset-x-0 top-0 bg-[var(--color-primary)] rounded-2xl p-4 transition-all duration-500 translate-y-full opacity-0">
+            <p class="font-mono text-xs text-[var(--color-accent)] mb-2">Google AI Overviews</p>
+            <p class="text-[var(--color-bg)] text-sm font-medium">Above-the-fold visibility in the new era of search</p>
+          </div>
+        </div>
+        <div class="mt-6 flex gap-2" id="shuffler-dots">
+          <button class="shuffler-dot size-2 rounded-full bg-[var(--color-accent)] transition-all duration-300" data-index="0"></button>
+          <button class="shuffler-dot size-2 rounded-full bg-[var(--color-dark)]/20 transition-all duration-300" data-index="1"></button>
+          <button class="shuffler-dot size-2 rounded-full bg-[var(--color-dark)]/20 transition-all duration-300" data-index="2"></button>
+        </div>
+      </div>
+
+      <!-- Card 2: Telemetry Typewriter — Proven Visibility Gains -->
+      <div class="bg-[var(--color-primary)] rounded-[2rem] shadow-xl p-8 min-h-[340px] flex flex-col card-lift">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="size-10 rounded-xl bg-[var(--color-accent)]/20 flex items-center justify-center">
+            <Icon name="ph:chart-line-up" class="size-5 text-[var(--color-accent)]" />
+          </div>
+          <p class="font-heading font-bold text-sm text-[var(--color-bg)]">Proven Visibility Gains</p>
+        </div>
+        <p class="text-sm text-[var(--color-bg)]/50 mb-6">Live monitoring across all AI platforms:</p>
+        <!-- Terminal output -->
+        <div class="flex-1 bg-black/40 rounded-xl p-4 font-mono text-xs">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="size-2 rounded-full bg-red-500"></div>
+            <div class="size-2 rounded-full bg-yellow-500"></div>
+            <div class="size-2 rounded-full bg-green-500"></div>
+            <span class="text-[var(--color-bg)]/30 ml-2">ai-visibility-tracker</span>
+          </div>
+          <p id="typewriter-output" class="text-[var(--color-accent)] leading-relaxed min-h-[80px]"></p>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-2">
+          <div class="text-center">
+            <p class="font-bold text-xl text-[var(--color-accent)]">340%</p>
+            <p class="font-mono text-xs text-[var(--color-bg)]/40">ChatGPT</p>
+          </div>
+          <div class="text-center">
+            <p class="font-bold text-xl text-[var(--color-accent)]">218%</p>
+            <p class="font-mono text-xs text-[var(--color-bg)]/40">Leads</p>
+          </div>
+          <div class="text-center">
+            <p class="font-bold text-xl text-[var(--color-accent)]">192%</p>
+            <p class="font-mono text-xs text-[var(--color-bg)]/40">Perplexity</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Cursor Scheduler — Real Business Results -->
+      <div class="bg-[var(--color-bg)] border border-[var(--color-dark)]/10 rounded-[2rem] shadow-xl p-8 min-h-[340px] flex flex-col card-lift">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="size-10 rounded-xl bg-[var(--color-accent)]/10 flex items-center justify-center">
+            <Icon name="ph:lightning-fill" class="size-5 text-[var(--color-accent)]" />
+          </div>
+          <p class="font-heading font-bold text-sm">Real Business Results</p>
+        </div>
+        <p class="text-sm text-[var(--color-dark)]/60 mb-4">Track leads flowing in from AI search:</p>
+        <!-- Calendar grid -->
+        <div class="flex-1">
+          <div class="grid grid-cols-7 gap-1 mb-2">
+            {['S','M','T','W','T','F','S'].map((d) => (
+              <div class="text-center font-mono text-xs text-[var(--color-dark)]/40 py-1">{d}</div>
+            ))}
+          </div>
+          <div class="grid grid-cols-7 gap-1" id="cal-grid">
+            {Array.from({length: 28}, (_, i) => (
+              <div class="cal-cell aspect-square rounded-lg flex items-center justify-center text-xs font-mono
+                   border border-[var(--color-dark)]/10 transition-all duration-300 cursor-default">
+                {i + 1}
+              </div>
+            ))}
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="font-mono text-xs text-[var(--color-dark)]/50">AI-sourced bookings</span>
+            <button id="cal-save" class="font-mono text-xs bg-[var(--color-accent)] text-white px-3 py-1 rounded-full transition-all duration-300">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Card 1: Diagnostic Shuffler
+  const cards = document.querySelectorAll('.shuffler-card');
+  const dots = document.querySelectorAll('.shuffler-dot');
+  let currentCard = 0;
+
+  function showCard(index: number) {
+    cards.forEach((card, i) => {
+      const el = card as HTMLElement;
+      if (i === index) {
+        el.style.transform = 'translateY(0)';
+        el.style.opacity = '1';
+      } else if (i < index) {
+        el.style.transform = 'translateY(-100%)';
+        el.style.opacity = '0';
+      } else {
+        el.style.transform = 'translateY(100%)';
+        el.style.opacity = '0';
+      }
+    });
+    dots.forEach((dot, i) => {
+      const el = dot as HTMLElement;
+      el.style.backgroundColor = i === index ? 'var(--color-accent)' : 'rgba(42,42,53,0.2)';
+    });
+    currentCard = index;
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt((dot as HTMLElement).dataset.index ?? '0');
+      showCard(idx);
+    });
+  });
+
+  setInterval(() => {
+    showCard((currentCard + 1) % cards.length);
+  }, 3000);
+
+  // Card 2: Typewriter
+  const messages = [
+    '> Scanning ChatGPT responses...\n  Brand cited: 47 times this week\n  Competitor gap: closing',
+    '> Analysing Perplexity sources...\n  Domain authority signal: strong\n  New citations: +12 this week',
+    '> Google AI Overview audit...\n  Featured in: 23 queries\n  Impressions: 8,400 this month',
+    '> Lead attribution report ready\n  AI-sourced leads: 34 this month\n  Conversion rate: 18.2%',
+  ];
+  const output = document.getElementById('typewriter-output');
+  let msgIndex = 0;
+  let charIndex = 0;
+
+  function typeMessage() {
+    if (!output) return;
+    const msg = messages[msgIndex];
+    if (charIndex < msg.length) {
+      output.textContent = msg.substring(0, charIndex + 1) + '|';
+      charIndex++;
+      setTimeout(typeMessage, 40);
+    } else {
+      output.textContent = msg;
+      setTimeout(() => {
+        msgIndex = (msgIndex + 1) % messages.length;
+        charIndex = 0;
+        output.textContent = '';
+        typeMessage();
+      }, 2500);
+    }
+  }
+
+  // Start typewriter when section is visible
+  const typewriterSection = output?.closest('section');
+  if (typewriterSection) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) typeMessage();
+    }, { threshold: 0.3 }).observe(typewriterSection);
+  } else {
+    typeMessage();
+  }
+
+  // Card 3: Calendar animation with GSAP
+  import gsap from 'gsap';
+
+  const cells = document.querySelectorAll('.cal-cell');
+  const saveBtn = document.getElementById('cal-save');
+  const highlightDays = [5, 8, 12, 15, 19, 22];
+
+  function animateCalendar() {
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+    highlightDays.forEach((day, i) => {
+      tl.to(cells[day], {
+        backgroundColor: 'var(--color-accent)',
+        color: 'white',
+        scale: 1.15,
+        duration: 0.3,
+        ease: 'back.out(1.7)',
+        delay: i === 0 ? 0 : 0.4,
+      });
+    });
+    tl.to(saveBtn, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1 }, '-=0.2');
+    tl.to(cells, { backgroundColor: '', color: '', scale: 1, duration: 0.5 }, '+=0.8');
+    return tl;
+  }
+
+  const calSection = document.getElementById('cal-grid')?.closest('section');
+  if (calSection) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) animateCalendar();
+    }, { threshold: 0.3 }).observe(calSection);
+  } else {
+    animateCalendar();
+  }
+</script>
